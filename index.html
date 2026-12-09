@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0e1316">
+<title>Fire Captain</title>
+<meta name="description" content="Lead a three-firefighter crew: plan their moves, break down doors, knock down the fire and carry everyone out in time.">
+<meta property="og:title" content="Fire Captain">
+<meta property="og:description" content="Lead a three-firefighter crew: plan their moves, break down doors, knock down the fire and carry everyone out in time.">
+<meta property="og:image" content="https://chrisli328.github.io/fire-captain/share-wide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrisli328.github.io/fire-captain/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<script>
+(function(){var i=document,c=0,v=["i_shield.webp","mapbg.jpg"],s=function(e,t){setTimeout(t,400*(e+1))},g=function(e){return new Promise(function(t){s(e,t)})},d=window.fetch;d&&(window.fetch=function(e,t){var n=typeof Request<"u"&&e instanceof Request,r=n?e.url:String(e);if(/^(data|blob):/.test(r))return d.apply(window,arguments);var a=function(o){var f=o?r+(r.indexOf("?")<0?"?":"&")+"r="+o:r,w=n?d.call(window,o?new Request(f,e):e,t):d.call(window,f,t);return w.then(function(u){return u.ok||o>=4||u.status>=400&&u.status<500&&u.status!==408&&u.status!==429?u:g(o).then(function(){return a(o+1)})},function(u){var p=t&&t.signal||n&&e.signal;if(o>=4||p&&p.aborted)throw u;return g(o).then(function(){return a(o+1)})})};return a(0)}),v.forEach(function(e){var t=e.split(".")[0];(function n(r){var a=new Image;a.onload=function(){r&&i.documentElement.style.setProperty("--u-"+t,"url(ui/"+e+"?r="+r+")")},a.onerror=function(){r<4&&s(r,function(){n(r+1)})},a.src="ui/"+e+(r?"?r="+r:"")})(0)}),(function e(t){window.FontFace&&new FontFace("Nunito","url(fonts/Nunito-wght.ttf"+(t?"?r="+t:"")+")",{weight:"200 1000"}).load().then(function(n){i.fonts.add(n)},function(){t<4&&s(t,function(){e(t+1)})})})(0),i.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="LINK"&&t.rel==="stylesheet"){var n=+(t.dataset.r||0),r=t.getAttribute("href").split("?")[0];return n>=4?void 0:s(n,function(){var f=t.cloneNode();f.dataset.r=n+1,f.href=r+"?r="+(n+1),t.parentNode.replaceChild(f,t)})}if(!(!t||t.tagName!=="IMG"||!t.getAttribute("src"))){var a=+(t.dataset.r||0),o=t.getAttribute("src").split("?")[0];a>=4||/^(data|blob):/.test(o)||s(a,function(){t.getAttribute("src").split("?")[0]===o&&(t.dataset.r=a+1,t.src=o+"?r="+(a+1))})}},!0);function l(){var e=i.createElement("script");e.type="module",e.src="js/game.js"+(c?"?r="+c:""),e.onerror=function(){if(e.remove(),++c<5)return s(c,l);var t=i.getElementById("loading");if(t){var n=i.createElement("button");n.textContent="Tap to try again",n.style.cssText="position:absolute;left:50%;top:62%;transform:translateX(-50%);padding:12px 24px;border:0;border-radius:999px;font:800 16px system-ui,sans-serif",n.onclick=function(){location.reload()},t.appendChild(n)}},i.body.appendChild(e)}i.readyState==="loading"?i.addEventListener("DOMContentLoaded",l):l()})();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-lb="off">
+<div id="app">
+  <canvas id="world"></canvas>
+  <canvas id="overlay"></canvas>
+  <div id="vig"></div>
+  <div id="danger"></div>
+<div id="cine"><i class="bar t"></i><i class="bar b"></i><button id="cineSkip" aria-label="Skip"></button></div>
+
+  <div id="hud">
+    <div id="obj" class="panel">
+      <div id="lvBadge"></div>
+      <div id="goal"></div>
+      <div id="vchips"></div>
+    </div>
+    <div id="cards"></div>
+    <div id="topRight">
+        <button class="sq" id="btnRestart" aria-label="Restart"></button>
+        <button class="sq" id="btnMap" aria-label="Levels"></button>
+    </div>
+    <div id="water"><span class="wi"></span><div class="tank"><i id="waterBar"></i></div></div>
+    <div id="leftBtns">
+      <button class="sq" id="btnThermal" aria-label="Thermal camera"></button>
+      <button class="sq" id="btnExt" aria-label="Extinguisher"><span class="badge" id="extBadge">1</span></button>
+      <button class="sq hidden" id="btnRun" aria-label="Run"></button>
+    </div>
+    <div id="timer">00:00</div>
+    <button id="btnPlay" aria-label="Play"></button>
+    <button class="round" id="btnUndo" aria-label="Undo"></button>
+    <div id="toast"></div>
+  </div>
+
+  <div id="thermal" class="hidden">
+    <div class="th-hud">
+      <button id="thClose" aria-label="Close thermal"></button>
+      <div class="th-corner c1"></div><div class="th-corner c2"></div><div class="th-corner c3"></div><div class="th-corner c4"></div>
+    </div>
+  </div>
+
+  <div id="radial" class="hidden"></div>
+
+  <div id="tut" class="hidden">
+    <div id="tutHole"></div>
+    <button id="tutSkip" aria-label="Skip"></button>
+  </div>
+  <div id="hand"><svg viewBox="0 0 64 72" width="54" height="61" aria-hidden="true"><g stroke="#1b2430" stroke-width="3.2" stroke-linejoin="round" fill="#fff"><path d="M24 34V9a6 6 0 0 1 12 0v22l3-1a5.5 5.5 0 0 1 7 4l3-1a5.5 5.5 0 0 1 7 4.2l1-.2a5 5 0 0 1 6 5V54c0 9-7 15-16 15H38c-6 0-10-3-13-8L13 44a5.6 5.6 0 0 1 8.4-7.3z"/></g><path d="M38 44v9M46 44v9M54 46v8" stroke="#1b2430" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+
+  <div id="loading"><div class="ld-in"><div class="ld-ic" id="ldIc"></div><div class="ld-bar"><i id="loadBar"></i></div></div></div>
+
+  <div id="intro" class="overlay hidden">
+    <div class="card-panel lvcard">
+      <div id="lvArt"></div>
+      <div class="lvtop"><b id="lvNum">1</b><span id="lvName"></span></div>
+      <div id="lvGoal"></div>
+      <div id="lvStars"></div>
+      <div id="lvCrew"></div>
+      <div id="lvNew"></div>
+      <button class="wide go icon" id="btnStart" aria-label="Start"></button>
+    </div>
+  </div>
+
+  <div id="end" class="overlay hidden">
+    <div class="card-panel end">
+      <div class="lvtop small"><b id="endLv">1</b><span id="endName"></span></div>
+      <div id="endTrophy" class="hidden"></div>
+      <div id="endStars"></div>
+      <div id="endWhy"></div>
+      <div class="endBtns">
+        <button class="rb" id="btnEndMap" aria-label="Levels"></button>
+        <button class="rb" id="btnRetry" aria-label="Play again"></button>
+        <button class="rb go" id="btnNext" aria-label="Next level"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="map" class="overlay hidden">
+    <div class="maptop"><span class="mstars"><img class="art" src="ui/i_star.webp" alt=""><b id="mapStars">0</b></span><button class="rb" id="mapClose" aria-label="Close"></button></div>
+    <div id="mapGrid"></div>
+  </div>
+</div>
+</body>
+</html>
