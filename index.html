@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <script>
-(function(){var i=document,c=0,v=["i_shield.webp","mapbg.jpg"],s=function(e,t){setTimeout(t,400*(e+1))},g=function(e){return new Promise(function(t){s(e,t)})},d=window.fetch;d&&(window.fetch=function(e,t){var n=typeof Request<"u"&&e instanceof Request,r=n?e.url:String(e);if(/^(data|blob):/.test(r))return d.apply(window,arguments);var a=function(o){var f=o?r+(r.indexOf("?")<0?"?":"&")+"r="+o:r,w=n?d.call(window,o?new Request(f,e):e,t):d.call(window,f,t);return w.then(function(u){return u.ok||o>=4||u.status>=400&&u.status<500&&u.status!==408&&u.status!==429?u:g(o).then(function(){return a(o+1)})},function(u){var p=t&&t.signal||n&&e.signal;if(o>=4||p&&p.aborted)throw u;return g(o).then(function(){return a(o+1)})})};return a(0)}),v.forEach(function(e){var t=e.split(".")[0];(function n(r){var a=new Image;a.onload=function(){r&&i.documentElement.style.setProperty("--u-"+t,"url(ui/"+e+"?r="+r+")")},a.onerror=function(){r<4&&s(r,function(){n(r+1)})},a.src="ui/"+e+(r?"?r="+r:"")})(0)}),(function e(t){window.FontFace&&new FontFace("Nunito","url(fonts/Nunito-wght.ttf"+(t?"?r="+t:"")+")",{weight:"200 1000"}).load().then(function(n){i.fonts.add(n)},function(){t<4&&s(t,function(){e(t+1)})})})(0),i.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="LINK"&&t.rel==="stylesheet"){var n=+(t.dataset.r||0),r=t.getAttribute("href").split("?")[0];return n>=4?void 0:s(n,function(){var f=t.cloneNode();f.dataset.r=n+1,f.href=r+"?r="+(n+1),t.parentNode.replaceChild(f,t)})}if(!(!t||t.tagName!=="IMG"||!t.getAttribute("src"))){var a=+(t.dataset.r||0),o=t.getAttribute("src").split("?")[0];a>=4||/^(data|blob):/.test(o)||s(a,function(){t.getAttribute("src").split("?")[0]===o&&(t.dataset.r=a+1,t.src=o+"?r="+(a+1))})}},!0);function l(){var e=i.createElement("script");e.type="module",e.src="js/game.js"+(c?"?r="+c:""),e.onerror=function(){if(e.remove(),++c<5)return s(c,l);var t=i.getElementById("loading");if(t){var n=i.createElement("button");n.textContent="Tap to try again",n.style.cssText="position:absolute;left:50%;top:62%;transform:translateX(-50%);padding:12px 24px;border:0;border-radius:999px;font:800 16px system-ui,sans-serif",n.onclick=function(){location.reload()},t.appendChild(n)}},i.body.appendChild(e)}i.readyState==="loading"?i.addEventListener("DOMContentLoaded",l):l()})();
+(function(){var i=document,d=0,p=["i_shield.webp","mapbg.jpg"],f=function(n,t){setTimeout(t,400*(n+1))},w=function(n){return new Promise(function(t){f(n,t)})},c=window.fetch;c&&(window.fetch=function(n,t){var e=typeof Request<"u"&&n instanceof Request,r=e?n.url:String(n);if(/^(data|blob):/.test(r))return c.apply(window,arguments);var a=function(o){var s=o?r+(r.indexOf("?")<0?"?":"&")+"r="+o:r,v=e?c.call(window,o?new Request(s,n):n,t):c.call(window,s,t);return v.then(function(u){return u.ok||o>=4||u.status>=400&&u.status<500&&u.status!==408&&u.status!==429?u:w(o).then(function(){return a(o+1)})},function(u){var g=t&&t.signal||e&&n.signal;if(o>=4||g&&g.aborted)throw u;return w(o).then(function(){return a(o+1)})})};return a(0)}),p.forEach(function(n){var t=n.split(".")[0];(function e(r){var a=new Image;a.onload=function(){r&&i.documentElement.style.setProperty("--u-"+t,"url(ui/"+n+"?r="+r+")")},a.onerror=function(){r<4&&f(r,function(){e(r+1)})},a.src="ui/"+n+(r?"?r="+r:"")})(0)}),(function n(t){window.FontFace&&new FontFace("Nunito","url(fonts/Nunito-wght.ttf"+(t?"?r="+t:"")+")",{weight:"200 1000"}).load().then(function(e){i.fonts.add(e)},function(){t<4&&f(t,function(){n(t+1)})})})(0),[["BarlowCondensed-SemiBold","600"],["BarlowCondensed-Bold","700"]].forEach(function(n){(function t(e){window.FontFace&&new FontFace("Barlow","url(fonts/"+n[0]+".ttf"+(e?"?r="+e:"")+")",{weight:n[1]}).load().then(function(r){i.fonts.add(r)},function(){e<4&&f(e,function(){t(e+1)})})})(0)}),i.addEventListener("error",function(n){var t=n.target;if(t&&t.tagName==="LINK"&&t.rel==="stylesheet"){var e=+(t.dataset.r||0),r=t.getAttribute("href").split("?")[0];return e>=4?void 0:f(e,function(){var s=t.cloneNode();s.dataset.r=e+1,s.href=r+"?r="+(e+1),t.parentNode.replaceChild(s,t)})}if(!(!t||t.tagName!=="IMG"||!t.getAttribute("src"))){var a=+(t.dataset.r||0),o=t.getAttribute("src").split("?")[0];a>=4||/^(data|blob):/.test(o)||f(a,function(){t.getAttribute("src").split("?")[0]===o&&(t.dataset.r=a+1,t.src=o+"?r="+(a+1))})}},!0);function l(){var n=i.createElement("script");n.type="module",n.src="js/game.js"+(d?"?r="+d:""),n.onerror=function(){if(n.remove(),++d<5)return f(d,l);var t=i.getElementById("loading");if(t){var e=i.createElement("button");e.textContent="Tap to try again",e.style.cssText="position:absolute;left:50%;top:62%;transform:translateX(-50%);padding:12px 24px;border:0;border-radius:999px;font:800 16px system-ui,sans-serif",e.onclick=function(){location.reload()},t.appendChild(e)}},i.body.appendChild(n)}i.readyState==="loading"?i.addEventListener("DOMContentLoaded",l):l()})();
 </script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -80,15 +80,21 @@
   </div>
 
   <div id="end" class="overlay hidden">
-    <div class="card-panel end">
-      <div class="lvtop small"><b id="endLv">1</b><span id="endName"></span></div>
-      <div id="endTrophy" class="hidden"></div>
-      <div id="endStars"></div>
-      <div id="endWhy"></div>
-      <div class="endBtns">
-        <button class="rb" id="btnEndMap" aria-label="Levels"></button>
-        <button class="rb" id="btnRetry" aria-label="Play again"></button>
-        <button class="rb go" id="btnNext" aria-label="Next level"></button>
+    <div class="deb">
+      <div class="dbHead">
+        <div class="dbKick"><span id="dbInc">INCIDENT 1</span><b id="dbState">CLOSED</b></div>
+        <h2 id="dbTitle"></h2>
+        <p id="dbLine"></p>
+      </div>
+      <div class="dbStats" id="dbStats"></div>
+      <div class="dbMid">
+        <div class="dbMap"><canvas id="dbMap"></canvas></div>
+        <div class="dbObj"><h3>OBJECTIVES <b id="dbObjN"></b></h3><div id="dbObj"></div></div>
+      </div>
+      <div class="dbCrew"><h3>CREW</h3><div id="dbCrew"></div></div>
+      <div class="dbBtns">
+        <button class="dbGo" id="btnNext">CONTINUE</button>
+        <div class="dbAlt"><button id="btnRetry">Retry</button><button id="btnEndMap">Missions</button></div>
       </div>
     </div>
   </div>

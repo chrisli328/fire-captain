@@ -8,3 +8,5 @@
 - 3D: three.js, Copyright 2010-2026 three.js authors, MIT License. The licence is in LICENSE-three.txt.
 - Font: Nunito, Copyright 2014 The Nunito Project Authors, used under the SIL Open Font License 1.1. The licence is in
   OFL.txt.
+- Font: Barlow Condensed, Copyright 2017 The Barlow Project Authors, used under the SIL Open Font License 1.1. The
+  licence is in OFL-Barlow.txt.
