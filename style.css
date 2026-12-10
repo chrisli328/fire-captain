@@ -554,7 +554,7 @@ img.art { display: block; width: 100%; height: 100%; object-fit: contain; pointe
 .ld-ic { width: 120px; height: 120px; margin: 0 auto 14px; }
 body.clean #app.playing #hud, body.clean #app.playing #vig { opacity: 0; transition: opacity .4s; }
 body.clean #app.playing #hud > * { pointer-events: none; }
-body.clean #hand, body.clean #hint { display: none !important; }
+body.clean #hand, body.clean #hint, body.clean #thClose { display: none !important; }
 .tile.lock { background: none; opacity: 1; }
 .tile.lock.cur > img.art { filter: grayscale(.9) brightness(.42) drop-shadow(0 6px 6px rgba(0,0,0,.6)); animation: none; }
 #water { right: 8px; }
